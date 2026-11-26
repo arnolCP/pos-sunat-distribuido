@@ -1,0 +1,68 @@
+syntax = "proto3";
+package facturacion.sunat.v1;
+
+service FacturacionSUNATService {
+  rpc EmitirBoleta (EmitirBoletaRequest) returns (EmitirBoletaResponse);
+  rpc ConsultarEstadoBoleta (ConsultarEstadoRequest) returns (EmitirBoletaResponse);
+  rpc ReintentarEnvio (ReintentarEnvioRequest) returns (EmitirBoletaResponse);
+  rpc ListarBoletas (ListarBoletasRequest) returns (ListarBoletasResponse);
+}
+
+enum EstadoComprobante {
+  ESTADO_DESCONOCIDO = 0;
+  PENDIENTE = 1;
+  ENVIANDO = 2;
+  ACEPTADA = 3;
+  REOBSERVADA = 4;
+  ERROR_TEMPORAL = 5;
+}
+
+message ItemVenta {
+  string sku = 1;
+  string descripcion = 2;
+  int32 cantidad = 3;
+  double precio_unitario = 4;
+}
+
+message EmitirBoletaRequest {
+  string idempotency_key = 1;
+  string correlation_id = 2;
+  string cliente_tipo_doc = 3;
+  string cliente_num_doc = 4;
+  string cliente_nombre = 5;
+  string moneda = 6;
+  repeated ItemVenta items = 7;
+}
+
+message EmitirBoletaResponse {
+  string correlation_id = 1;
+  string idempotency_key = 2;
+  string numero_comprobante = 3;
+  EstadoComprobante estado = 4;
+  bool duplicado_evitado = 5;
+  double subtotal = 6;
+  double igv = 7;
+  double total = 8;
+  string cdr_codigo = 9;
+  string cdr_mensaje = 10;
+  int32 intentos_envio = 11;
+  string fecha_creacion = 12;
+}
+
+message ConsultarEstadoRequest {
+  string numero_comprobante = 1;
+  string correlation_id = 2;
+}
+
+message ReintentarEnvioRequest {
+  string numero_comprobante = 1;
+  string correlation_id = 2;
+}
+
+message ListarBoletasRequest {
+  int32 limite = 1;
+}
+
+message ListarBoletasResponse {
+  repeated EmitirBoletaResponse boletas = 1;
+}
