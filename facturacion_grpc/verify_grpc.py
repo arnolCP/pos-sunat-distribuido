@@ -101,8 +101,8 @@ def run_verificacion():
                 print("[OK 3] Conflicto payload -> StatusCode.ALREADY_EXISTS capturado")
 
             # 4. Recuperación tras fallo temporal sin saltar correlativo
-            original_adaptador = business_logic.enviar_boleta_sunat
-            business_logic.enviar_boleta_sunat = lambda b, c: {
+            original_adaptador = business_logic.enviar_boleta_a_sunat
+            business_logic.enviar_boleta_a_sunat = lambda b, c: {
                 "estado": "ERROR_TEMPORAL",
                 "cdr_codigo": "",
                 "cdr_mensaje": "Timeout simulado SUNAT",
@@ -122,7 +122,7 @@ def run_verificacion():
             assert r4_fail.numero_comprobante == "B001-000002"
             assert r4_fail.estado == facturacion_pb2.ERROR_TEMPORAL
 
-            business_logic.enviar_boleta_sunat = original_adaptador
+            business_logic.enviar_boleta_a_sunat = original_adaptador
             r4_ok = stub.EmitirBoleta(
                 facturacion_pb2.EmitirBoletaRequest(
                     idempotency_key="KEY-TEST-002",

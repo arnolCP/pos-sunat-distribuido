@@ -12,9 +12,9 @@ from facturacion_grpc.database import (
 
 # Importa el adaptador real del Integrante 3 si ya existe; de lo contrario usa stub local
 try:
-    from facturacion_grpc.adaptador_sunat import enviar_boleta_sunat
+    from facturacion_grpc.adaptador_sunat import enviar_boleta_a_sunat
 except ImportError:
-    def enviar_boleta_sunat(boleta: Dict[str, Any], correlation_id: str) -> Dict[str, Any]:
+    def enviar_boleta_a_sunat(boleta: Dict[str, Any], correlation_id: str) -> Dict[str, Any]:
         numero = boleta["numero_comprobante"]
         return {
             "estado": "ACEPTADA",
@@ -103,7 +103,7 @@ def _despachar_hacia_sunat(
         "items": items,
     }
 
-    resultado = enviar_boleta_sunat(payload_canonico, correlation_id)
+    resultado = enviar_boleta_a_sunat(payload_canonico, correlation_id)
 
     estado_final = resultado.get("estado", "ERROR_TEMPORAL")
     if estado_final not in {"ACEPTADA", "REOBSERVADA", "ERROR_TEMPORAL"}:
