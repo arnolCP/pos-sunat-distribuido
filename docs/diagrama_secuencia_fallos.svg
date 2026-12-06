@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="960" viewBox="0 0 1400 960">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="960" fill="#F8FAFC"/>
+
+  <text x="700" y="42" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#0F172A">
+    Diagrama de Secuencia &#8212; Fallos Distribuidos, Backoff e Idempotencia
+  </text>
+  <text x="700" y="68" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#475569">
+    Escenarios cr&#237;ticos validados en Pytest (9/9) y demostrados en vivo desde el Cliente POS
+  </text>
+
+  <rect x="75" y="88" width="230" height="50" rx="10" fill="#0F766E"/>
+  <text x="190" y="110" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Cliente POS</text>
+  <text x="190" y="128" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#CCFBF1">http://127.0.0.1:3000</text>
+
+  <rect x="415" y="88" width="230" height="50" rx="10" fill="#1D4ED8"/>
+  <text x="530" y="110" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Ventas API (REST)</text>
+  <text x="530" y="128" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#DBEAFE">http://127.0.0.1:8000</text>
+
+  <rect x="755" y="88" width="230" height="50" rx="10" fill="#6D28D9"/>
+  <text x="870" y="110" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Facturaci&#243;n gRPC + SQLite</text>
+  <text x="870" y="128" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#EDE9FE">localhost:50051</text>
+
+  <rect x="1095" y="88" width="230" height="50" rx="10" fill="#C2410C"/>
+  <text x="1210" y="110" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Mock SUNAT / OSE</text>
+  <text x="1210" y="128" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#FFEDD5">http://127.0.0.1:8001</text>
+
+  <!-- BLOQUES -->
+  <rect x="40" y="156" width="1320" height="366" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <rect x="40" y="156" width="540" height="28" rx="8" fill="#1D4ED8"/>
+  <text x="56" y="175" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">
+    ESCENARIO A &#183; Latencia Alta (slow 5s), Timeout 504 y Recuperaci&#243;n Idempotente
+  </text>
+
+  <rect x="40" y="538" width="1320" height="148" rx="12" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+  <rect x="40" y="538" width="485" height="28" rx="8" fill="#DC2626"/>
+  <text x="56" y="557" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">
+    ESCENARIO B &#183; Misma Idempotency-Key con Monto Alterado (409 Conflict)
+  </text>
+
+  <rect x="40" y="702" width="1320" height="232" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+  <rect x="40" y="702" width="530" height="28" rx="8" fill="#15803D"/>
+  <text x="56" y="721" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">
+    ESCENARIO C &#183; Error 503 Transitorio y Recuperaci&#243;n con Exponential Backoff
+  </text>
+
+  <!-- LINEAS DE VIDA -->
+  <line x1="190" y1="138" x2="190" y2="934" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="6,5"/>
+  <line x1="530" y1="138" x2="530" y2="934" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="6,5"/>
+  <line x1="870" y1="138" x2="870" y2="934" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="6,5"/>
+  <line x1="1210" y1="138" x2="1210" y2="934" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="6,5"/>
+
+  <!-- ESCENARIO A -->
+  <line x1="190" y1="214" x2="526" y2="214" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <text x="360" y="206" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">1. POST /api/v1/boletas (Idempotency-Key: K1)</text>
+
+  <line x1="530" y1="250" x2="866" y2="250" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <text x="700" y="242" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">2. gRPC EmitirBoleta(K1) [deadline = 3.5 s]</text>
+
+  <rect x="695" y="266" width="350" height="30" rx="6" fill="#FFFFFF" stroke="#7C3AED"/>
+  <text x="870" y="286" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#5B21B6">SQLite UNIQUE(K1): crea B001-000020 (ENVIANDO)</text>
+
+  <line x1="870" y1="322" x2="1206" y2="322" stroke="#EA580C" stroke-width="2" marker-end="url(#arr-orange)"/>
+  <text x="1040" y="314" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#9A3412">3. POST /sunat/v1/recepcion-boleta (slow: 5.0 s)</text>
+
+  <line x1="530" y1="362" x2="194" y2="362" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arr-red)"/>
+  <text x="360" y="354" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#DC2626">4. HTTP 504 GATEWAY_TIMEOUT (3.5 s &#183; Deadline Exceeded)</text>
+
+  <line x1="1210" y1="396" x2="874" y2="396" stroke="#64748B" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr-gray)"/>
+  <text x="1040" y="388" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">5. (2do plano) SUNAT responde 200 + CDR &#8594; estado ACEPTADA</text>
+
+  <line x1="190" y1="436" x2="526" y2="436" stroke="#15803D" stroke-width="2" marker-end="url(#arr-green)"/>
+  <text x="360" y="428" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#166534">6. Reintento del cajero con MISMA Idempotency-Key: K1</text>
+
+  <line x1="530" y1="470" x2="866" y2="470" stroke="#15803D" stroke-width="2" marker-end="url(#arr-green)"/>
+  <text x="700" y="462" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#166534">7. EmitirBoleta(K1) &#8594; detecta K1 + mismo SHA-256 (sin re-emitir)</text>
+
+  <line x1="530" y1="504" x2="194" y2="504" stroke="#15803D" stroke-width="2.4" marker-end="url(#arr-green)"/>
+  <text x="360" y="496" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#15803D">8. HTTP 200 OK &#183; B001-000020 &#183; duplicado_evitado: true (7 ms)</text>
+
+  <!-- ESCENARIO B -->
+  <line x1="190" y1="594" x2="526" y2="594" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <text x="360" y="586" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">9. POST /api/v1/boletas (MISMA Key: K1, monto modificado)</text>
+
+  <line x1="530" y1="628" x2="866" y2="628" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/>
+  <text x="700" y="620" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#991B1B">10. Hash SHA-256 distinto &#8594; gRPC ALREADY_EXISTS</text>
+
+  <line x1="530" y1="664" x2="194" y2="664" stroke="#DC2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
+  <text x="360" y="656" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#DC2626">11. HTTP 409 CONFLICT {error, detalle, correlation_id}</text>
+
+  <!-- ESCENARIO C -->
+  <line x1="190" y1="756" x2="866" y2="756" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <text x="530" y="748" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">12. Nueva venta B001-000019 (Key: K2) &#8594; Ventas API &#8594; Facturaci&#243;n gRPC &#8594; adaptador_sunat.py</text>
+
+  <line x1="870" y1="792" x2="1206" y2="792" stroke="#EA580C" stroke-width="2" marker-end="url(#arr-orange)"/>
+  <text x="1040" y="784" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#9A3412">13. Intento 1 &#8594; HTTP 503 &#183; Backoff espera 0.5 s</text>
+
+  <line x1="870" y1="828" x2="1206" y2="828" stroke="#EA580C" stroke-width="2" marker-end="url(#arr-orange)"/>
+  <text x="1040" y="820" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#9A3412">14. Intento 2 &#8594; HTTP 503 &#183; Backoff espera 1.0 s</text>
+
+  <line x1="1210" y1="864" x2="874" y2="864" stroke="#15803D" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <text x="1040" y="856" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#15803D">15. Intento 3 &#8594; HTTP 200 + CDR-SUNAT (intentos_envio = 3)</text>
+
+  <line x1="870" y1="904" x2="194" y2="904" stroke="#15803D" stroke-width="2.4" marker-end="url(#arr-green)"/>
+  <text x="530" y="896" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#15803D">16. HTTP 201 CREATED &#183; B001-000019 &#183; ACEPTADA (~1.57 s &lt; deadline 3.5 s)</text>
+</svg>

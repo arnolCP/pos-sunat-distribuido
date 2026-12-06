@@ -1,0 +1,304 @@
+{
+  "info": {
+    "name": "POS + Facturacion SUNAT (Sistemas Distribuidos)",
+    "description": "Coleccion de pruebas REST, Idempotencia y Modo Caos para el prototipo distribuido local.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "ventas_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "sunat_url",
+      "value": "http://127.0.0.1:8001"
+    },
+    {
+      "key": "idempotency_key_demo",
+      "value": "550e8400-e29b-41d4-a716-446655440001"
+    },
+    {
+      "key": "ultimo_comprobante",
+      "value": "B001-000001"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Camino Feliz",
+      "item": [
+        {
+          "name": "Health Check Ventas",
+          "request": {
+            "method": "GET",
+            "url": "{{ventas_url}}/health"
+          }
+        },
+        {
+          "name": "Emitir Boleta Nueva (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 201 Created', () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('ultimo_comprobante', j.numero_comprobante);",
+                  "pm.test('Estado ACEPTADA', () => pm.expect(j.estado).to.eql('ACEPTADA'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotency_key_demo}}"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "POSTMAN-FELIZ-001"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente_tipo_doc\": \"DNI\",\n  \"cliente_num_doc\": \"71234567\",\n  \"cliente_nombre\": \"Carlos Mendoza Ruiz\",\n  \"moneda\": \"PEN\",\n  \"items\": [\n    { \"sku\": \"PROD-101\", \"descripcion\": \"Laptop Gamer 15\", \"cantidad\": 1, \"precio_unitario\": 1250.00 },\n    { \"sku\": \"PROD-102\", \"descripcion\": \"Mouse Inalambrico\", \"cantidad\": 2, \"precio_unitario\": 45.00 }\n  ]\n}"
+            },
+            "url": "{{ventas_url}}/api/v1/boletas"
+          }
+        },
+        {
+          "name": "Consultar Boleta por Numero (200)",
+          "request": {
+            "method": "GET",
+            "url": "{{ventas_url}}/api/v1/boletas/{{ultimo_comprobante}}"
+          }
+        },
+        {
+          "name": "Listar Boletas (200)",
+          "request": {
+            "method": "GET",
+            "url": "{{ventas_url}}/api/v1/boletas"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Idempotencia y Conflictos",
+      "item": [
+        {
+          "name": "Reintento Misma Key (200 - Sin Duplicar)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('Duplicado evitado', () => pm.expect(j.duplicado_evitado).to.eql(true));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotency_key_demo}}"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "POSTMAN-RETRY-001"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente_tipo_doc\": \"DNI\",\n  \"cliente_num_doc\": \"71234567\",\n  \"cliente_nombre\": \"Carlos Mendoza Ruiz\",\n  \"moneda\": \"PEN\",\n  \"items\": [\n    { \"sku\": \"PROD-101\", \"descripcion\": \"Laptop Gamer 15\", \"cantidad\": 1, \"precio_unitario\": 1250.00 },\n    { \"sku\": \"PROD-102\", \"descripcion\": \"Mouse Inalambrico\", \"cantidad\": 2, \"precio_unitario\": 45.00 }\n  ]\n}"
+            },
+            "url": "{{ventas_url}}/api/v1/boletas"
+          }
+        },
+        {
+          "name": "Misma Key con Monto Alterado (409 Conflict)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 409 Conflict', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotency_key_demo}}"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "POSTMAN-CONFLICT-409"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente_tipo_doc\": \"DNI\",\n  \"cliente_num_doc\": \"71234567\",\n  \"cliente_nombre\": \"Carlos Mendoza Ruiz\",\n  \"moneda\": \"PEN\",\n  \"items\": [\n    { \"sku\": \"PROD-101\", \"descripcion\": \"Laptop Gamer 15\", \"cantidad\": 1, \"precio_unitario\": 999.00 }\n  ]\n}"
+            },
+            "url": "{{ventas_url}}/api/v1/boletas"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Simulacion Modo Caos SUNAT",
+      "item": [
+        {
+          "name": "Configurar SUNAT: Modo NORMAL",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"mode\": \"normal\"}"
+            },
+            "url": "{{sunat_url}}/chaos/configurar"
+          }
+        },
+        {
+          "name": "Configurar SUNAT: Modo SLOW (5s -> Timeout 504)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"mode\": \"slow\", \"delay_seconds\": 5.0}"
+            },
+            "url": "{{sunat_url}}/chaos/configurar"
+          }
+        },
+        {
+          "name": "Configurar SUNAT: Modo ERROR_503 (2 fallos -> Backoff)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"mode\": \"error_503\", \"fail_503_attempts\": 2}"
+            },
+            "url": "{{sunat_url}}/chaos/configurar"
+          }
+        },
+        {
+          "name": "Configurar SUNAT: Modo REJECT_422 (REOBSERVADA)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"mode\": \"reject_422\"}"
+            },
+            "url": "{{sunat_url}}/chaos/configurar"
+          }
+        },
+        {
+          "name": "Reintentar Envio Manual de Boleta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Correlation-ID",
+                "value": "POSTMAN-MANUAL-RETRY"
+              }
+            ],
+            "url": "{{ventas_url}}/api/v1/boletas/{{ultimo_comprobante}}/reintentar"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Validaciones (400 / 404 / 422)",
+      "item": [
+        {
+          "name": "Sin Idempotency-Key (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente_tipo_doc\": \"DNI\",\n  \"cliente_num_doc\": \"71234567\",\n  \"cliente_nombre\": \"Test Sin Key\",\n  \"moneda\": \"PEN\",\n  \"items\": [{ \"sku\": \"A1\", \"descripcion\": \"Item\", \"cantidad\": 1, \"precio_unitario\": 10.0 }]\n}"
+            },
+            "url": "{{ventas_url}}/api/v1/boletas"
+          }
+        },
+        {
+          "name": "DNI Invalido (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "550e8400-e29b-41d4-a716-446655449999"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente_tipo_doc\": \"DNI\",\n  \"cliente_num_doc\": \"123\",\n  \"cliente_nombre\": \"DNI Corto\",\n  \"moneda\": \"PEN\",\n  \"items\": [{ \"sku\": \"A1\", \"descripcion\": \"Item\", \"cantidad\": 1, \"precio_unitario\": -5.0 }]\n}"
+            },
+            "url": "{{ventas_url}}/api/v1/boletas"
+          }
+        },
+        {
+          "name": "Boleta Inexistente (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{ventas_url}}/api/v1/boletas/B001-999999"
+          }
+        }
+      ]
+    }
+  ]
+}
