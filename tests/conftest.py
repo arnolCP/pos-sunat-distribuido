@@ -40,12 +40,12 @@ def headers_venta(idempotency_key: str | None = None, correlation_id: str | None
     }
 
 
-def configurar_caos_sunat(modo: str, delay_segundos: float = 0.0, fallos_antes_exito: int = 0):
-    payload = {
-        "modo": modo,
-        "delay_segundos": delay_segundos,
-        "fallos_antes_exito": fallos_antes_exito,
-    }
+def configurar_caos_sunat(modo: str, delay_segundos: float | None = None, fallos_antes_exito: int | None = None):
+    payload: dict = {"mode": modo}
+    if delay_segundos is not None:
+        payload["delay_seconds"] = delay_segundos
+    if fallos_antes_exito is not None:
+        payload["fail_503_attempts"] = fallos_antes_exito
     resp = httpx.post(f"{SUNAT_URL}/chaos/configurar", json=payload, timeout=5.0)
     assert resp.status_code == 200, f"No se pudo configurar Modo Caos: {resp.text}"
     return resp.json()

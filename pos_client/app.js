@@ -5,8 +5,8 @@ const TIMEOUT_MS = 10000; // mayor que el deadline gRPC (3.5 s) para ver el 504 
 // Cuerpo de POST /chaos/configurar, según el contrato acordado con Int. 3: {"mode": "..."}
 const MODOS = {
   normal:     { mode: "normal" },
-  slow:       { mode: "slow" },
-  error_503:  { mode: "error_503" },
+  slow:       { mode: "slow", delay_seconds: 5.0 },
+  error_503:  { mode: "error_503", fail_503_attempts: 2 },
   always_503: { mode: "always_503" },
   reject_422: { mode: "reject_422" },
 };
@@ -92,7 +92,8 @@ function leerBody() {
 async function enviar(key, body) {
   $("keyActual").textContent = key;
   const r = await http("POST", `${API}/api/v1/boletas`, { headers: { "Idempotency-Key": key }, body });
-  const d = r.data || {};
+  const raw = r.data || {};
+  const d = (raw.detail && typeof raw.detail === "object" && !Array.isArray(raw.detail)) ? raw.detail : raw;
   const dup = d.duplicado_evitado ? " · duplicado evitado" : "";
   $("ultima").innerHTML = r.err ? `<span class="s0">${esc(r.err)}</span>` :
     `HTTP <b>${r.status}</b> · ${r.ms} ms · ${esc(d.numero_comprobante || d.error || "")}

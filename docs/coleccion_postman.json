@@ -5,10 +5,22 @@
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "ventas_url", "value": "http://127.0.0.1:8000" },
-    { "key": "sunat_url", "value": "http://127.0.0.1:8001" },
-    { "key": "idempotency_key_demo", "value": "550e8400-e29b-41d4-a716-446655440001" },
-    { "key": "ultimo_comprobante", "value": "B001-000001" }
+    {
+      "key": "ventas_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "sunat_url",
+      "value": "http://127.0.0.1:8001"
+    },
+    {
+      "key": "idempotency_key_demo",
+      "value": "550e8400-e29b-41d4-a716-446655440001"
+    },
+    {
+      "key": "ultimo_comprobante",
+      "value": "B001-000001"
+    }
   ],
   "item": [
     {
@@ -16,7 +28,10 @@
       "item": [
         {
           "name": "Health Check Ventas",
-          "request": { "method": "GET", "url": "{{ventas_url}}/health" }
+          "request": {
+            "method": "GET",
+            "url": "{{ventas_url}}/health"
+          }
         },
         {
           "name": "Emitir Boleta Nueva (201)",
@@ -36,9 +51,18 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Idempotency-Key", "value": "{{idempotency_key_demo}}" },
-              { "key": "X-Correlation-ID", "value": "POSTMAN-FELIZ-001" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotency_key_demo}}"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "POSTMAN-FELIZ-001"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -49,11 +73,17 @@
         },
         {
           "name": "Consultar Boleta por Numero (200)",
-          "request": { "method": "GET", "url": "{{ventas_url}}/api/v1/boletas/{{ultimo_comprobante}}" }
+          "request": {
+            "method": "GET",
+            "url": "{{ventas_url}}/api/v1/boletas/{{ultimo_comprobante}}"
+          }
         },
         {
           "name": "Listar Boletas (200)",
-          "request": { "method": "GET", "url": "{{ventas_url}}/api/v1/boletas" }
+          "request": {
+            "method": "GET",
+            "url": "{{ventas_url}}/api/v1/boletas"
+          }
         }
       ]
     },
@@ -77,9 +107,18 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Idempotency-Key", "value": "{{idempotency_key_demo}}" },
-              { "key": "X-Correlation-ID", "value": "POSTMAN-RETRY-001" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotency_key_demo}}"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "POSTMAN-RETRY-001"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -93,15 +132,28 @@
           "event": [
             {
               "listen": "test",
-              "script": { "exec": ["pm.test('HTTP 409 Conflict', () => pm.response.to.have.status(409));"] }
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 409 Conflict', () => pm.response.to.have.status(409));"
+                ]
+              }
             }
           ],
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Idempotency-Key", "value": "{{idempotency_key_demo}}" },
-              { "key": "X-Correlation-ID", "value": "POSTMAN-CONFLICT-409" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotency_key_demo}}"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "POSTMAN-CONFLICT-409"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -119,8 +171,16 @@
           "name": "Configurar SUNAT: Modo NORMAL",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": { "mode": "raw", "raw": "{ \"modo\": \"normal\", \"delay_segundos\": 0, \"fallos_antes_exito\": 0 }" },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"mode\": \"normal\"}"
+            },
             "url": "{{sunat_url}}/chaos/configurar"
           }
         },
@@ -128,8 +188,16 @@
           "name": "Configurar SUNAT: Modo SLOW (5s -> Timeout 504)",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": { "mode": "raw", "raw": "{ \"modo\": \"slow\", \"delay_segundos\": 5.0, \"fallos_antes_exito\": 0 }" },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"mode\": \"slow\", \"delay_seconds\": 5.0}"
+            },
             "url": "{{sunat_url}}/chaos/configurar"
           }
         },
@@ -137,8 +205,16 @@
           "name": "Configurar SUNAT: Modo ERROR_503 (2 fallos -> Backoff)",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": { "mode": "raw", "raw": "{ \"modo\": \"error_503\", \"delay_segundos\": 0, \"fallos_antes_exito\": 2 }" },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"mode\": \"error_503\", \"fail_503_attempts\": 2}"
+            },
             "url": "{{sunat_url}}/chaos/configurar"
           }
         },
@@ -146,8 +222,16 @@
           "name": "Configurar SUNAT: Modo REJECT_422 (REOBSERVADA)",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": { "mode": "raw", "raw": "{ \"modo\": \"reject_422\", \"delay_segundos\": 0, \"fallos_antes_exito\": 0 }" },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"mode\": \"reject_422\"}"
+            },
             "url": "{{sunat_url}}/chaos/configurar"
           }
         },
@@ -155,7 +239,12 @@
           "name": "Reintentar Envio Manual de Boleta",
           "request": {
             "method": "POST",
-            "header": [{ "key": "X-Correlation-ID", "value": "POSTMAN-MANUAL-RETRY" }],
+            "header": [
+              {
+                "key": "X-Correlation-ID",
+                "value": "POSTMAN-MANUAL-RETRY"
+              }
+            ],
             "url": "{{ventas_url}}/api/v1/boletas/{{ultimo_comprobante}}/reintentar"
           }
         }
@@ -168,7 +257,12 @@
           "name": "Sin Idempotency-Key (400)",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"cliente_tipo_doc\": \"DNI\",\n  \"cliente_num_doc\": \"71234567\",\n  \"cliente_nombre\": \"Test Sin Key\",\n  \"moneda\": \"PEN\",\n  \"items\": [{ \"sku\": \"A1\", \"descripcion\": \"Item\", \"cantidad\": 1, \"precio_unitario\": 10.0 }]\n}"
@@ -181,8 +275,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Idempotency-Key", "value": "550e8400-e29b-41d4-a716-446655449999" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "550e8400-e29b-41d4-a716-446655449999"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -193,7 +293,10 @@
         },
         {
           "name": "Boleta Inexistente (404)",
-          "request": { "method": "GET", "url": "{{ventas_url}}/api/v1/boletas/B001-999999" }
+          "request": {
+            "method": "GET",
+            "url": "{{ventas_url}}/api/v1/boletas/B001-999999"
+          }
         }
       ]
     }
