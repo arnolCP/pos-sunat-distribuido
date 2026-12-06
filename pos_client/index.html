@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POS · Boleta Electrónica SUNAT</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="marca"><div class="logo">S/</div><div><h1>Caja POS</h1><small>Boleta electrónica · SUNAT</small></div></div>
+  <div id="salud" class="chip">API: …</div>
+</header>
+<main>
+  <section class="panel" id="venta">
+    <h2>Venta</h2>
+    <div class="fila">
+      <select id="tipoDoc"><option>DNI</option><option>RUC</option></select>
+      <input id="numDoc" placeholder="N.º de documento" value="71234567" inputmode="numeric">
+    </div>
+    <input id="nombre" placeholder="Nombre del cliente" value="Carlos Mendoza Ruiz">
+    <select id="moneda"><option>PEN</option><option>USD</option></select>
+    <h3>Productos</h3>
+    <div id="catalogo" class="catalogo"></div>
+    <h3>Carrito</h3>
+    <table id="carrito"></table>
+    <dl class="totales">
+      <dt>Subtotal</dt><dd id="tSub">0.00</dd>
+      <dt>IGV 18%</dt><dd id="tIgv">0.00</dd>
+      <dt>Total</dt><dd id="tTot">0.00</dd>
+    </dl>
+    <label class="etq">Idempotency-Key actual</label>
+    <code id="keyActual">(aún no se emitió)</code>
+    <button id="btnNueva" class="primario">Emitir nueva boleta</button>
+    <button id="btnRetry" class="sec">Reintentar última petición (misma key / doble clic)</button>
+    <button id="btnTamper" class="peligro">Misma key con monto distinto (espera 409)</button>
+    <div id="ultima" class="ultima"></div>
+  </section>
+
+  <section class="panel" id="caos">
+    <h2>Modo Caos · SUNAT</h2>
+    <div id="caosEstado" class="chip">Estado: …</div>
+    <div class="caosBtns">
+      <button data-modo="normal" class="ok">Normal</button>
+      <button data-modo="slow" class="warn">Lento 5 s</button>
+      <button data-modo="error_503" class="warn">503 temporal (2 fallos)</button>
+      <button data-modo="always_503" class="bad">Caída 503 sostenida</button>
+      <button data-modo="reject_422" class="bad">Rechazo 422</button>
+    </div>
+    <p class="nota">Para probar la caída de gRPC, cierra el proceso :50051 con Ctrl+C y emite una boleta: debe verse 503.</p>
+    <h3>Guion de sustentación</h3>
+    <ol class="guion">
+      <li>Normal → emitir (201)</li>
+      <li>Reintentar misma key (200, duplicado) → monto distinto (409)</li>
+      <li>Lento 5 s → emitir (504) → Normal → reintentar misma key</li>
+      <li>503 temporal → emitir (intentos = 3)</li>
+      <li>Apagar :50051 → emitir (503)</li>
+    </ol>
+  </section>
+
+  <section class="panel" id="historial">
+    <h2>Boletas emitidas</h2>
+    <div class="scroll"><table id="tabla"><thead><tr><th>N.º</th><th>Estado</th><th>Total</th><th>Intentos</th><th>CDR</th><th></th></tr></thead><tbody></tbody></table></div>
+    <h2>Consola HTTP <button id="btnLimpiar" class="mini">Limpiar</button></h2>
+    <div id="log" class="log"></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
