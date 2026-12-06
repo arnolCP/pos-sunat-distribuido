@@ -5,14 +5,12 @@ from fastapi import HTTPException
 
 from ventas_api.config import GRPC_TARGET, GRPC_TIMEOUT_SECONDS
 
-# Asegura que Python encuentre los stubs autogenerados en /generated
+# Asegura que Python encuentre el paquete /generated desde la raiz
 ROOT_DIR = Path(__file__).resolve().parent.parent
-GENERATED_DIR = ROOT_DIR / "generated"
-if str(GENERATED_DIR) not in sys.path:
-    sys.path.insert(0, str(GENERATED_DIR))
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 
-import facturacion_pb2
-import facturacion_pb2_grpc
+from generated import facturacion_pb2, facturacion_pb2_grpc
 
 
 class FacturacionGRPCClient:

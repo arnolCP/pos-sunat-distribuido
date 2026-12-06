@@ -1,3 +1,4 @@
+from dataclasses import asdict, is_dataclass
 import hashlib
 import json
 from typing import Any, Dict, List, Tuple
@@ -104,6 +105,8 @@ def _despachar_hacia_sunat(
     }
 
     resultado = enviar_boleta_a_sunat(payload_canonico, correlation_id)
+    if is_dataclass(resultado):
+        resultado = asdict(resultado)
 
     estado_final = resultado.get("estado", "ERROR_TEMPORAL")
     if estado_final not in {"ACEPTADA", "REOBSERVADA", "ERROR_TEMPORAL"}:

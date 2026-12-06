@@ -37,12 +37,16 @@ class ChaosState:
     ) -> dict:
         with self._lock:
             self.mode = mode
-            if delay_seconds is not None and delay_seconds >= 0:
+            if delay_seconds is not None and delay_seconds > 0:
                 self.delay_seconds = delay_seconds
-            if fail_503_attempts is not None and fail_503_attempts >= 0:
+            elif mode == "slow" and self.delay_seconds <= 0:
+                self.delay_seconds = 5.0
+            if fail_503_attempts is not None and fail_503_attempts > 0:
                 self.fail_503_initial = fail_503_attempts
                 self.fail_503_remaining = fail_503_attempts
             elif mode == "error_503":
+                if self.fail_503_initial <= 0:
+                    self.fail_503_initial = 2
                 self.fail_503_remaining = self.fail_503_initial
             return {
                 "mode": self.mode,

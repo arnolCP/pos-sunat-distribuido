@@ -4,12 +4,24 @@ import asyncio
 from typing import Literal
 
 from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from sunat_mock.chaos_state import ChaosMode, chaos_state
 
 app = FastAPI(title="Mock SUNAT / OSE - Modo Caos", version="1.0.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://127.0.0.1:3000",
+        "http://localhost:3000",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 class ChaosConfigRequest(BaseModel):
