@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1400" height="820" fill="#F8FAFC"/>
+
+  <text x="700" y="48" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#0F172A">
+    Arquitectura Distribuida Local &#8212; POS + Facturaci&#243;n Electr&#243;nica SUNAT
+  </text>
+  <text x="700" y="76" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#475569">
+    Frontera P&#250;blica REST (FastAPI) &#183; Comunicaci&#243;n Interna gRPC (Protobuf / HTTP2) &#183; Persistencia Idempotente SQLite &#183; Modo Caos
+  </text>
+
+  <!-- CARD 1: POS CLIENT -->
+  <g filter="url(#shadow)">
+    <rect x="50" y="120" width="260" height="350" rx="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+    <path d="M 50 132 Q 50 120 62 120 L 298 120 Q 310 120 310 132 L 310 190 L 50 190 Z" fill="#0F766E"/>
+  </g>
+  <text x="180" y="150" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">1. Cliente POS Web</text>
+  <text x="180" y="174" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#CCFBF1">pos_client/ &#183; http://127.0.0.1:3000</text>
+  <text x="68" y="218" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F766E">Integrante 4 &#183; HTML / CSS / JS</text>
+  <text x="68" y="248" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">&#8226; Carrito de venta y c&#225;lculo IGV 18%</text>
+  <text x="68" y="274" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">&#8226; Genera UUID Idempotency-Key</text>
+  <text x="68" y="300" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">&#8226; Bot&#243;n doble clic (reintento 200)</text>
+  <text x="68" y="326" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">&#8226; Prueba de mutaci&#243;n (conflicto 409)</text>
+  <text x="68" y="352" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">&#8226; Panel de control Modo Caos</text>
+  <text x="68" y="378" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">&#8226; Consola HTTP + X-Correlation-ID</text>
+  <rect x="68" y="405" width="224" height="44" rx="8" fill="#F0FDFA" stroke="#99F6E4"/>
+  <text x="180" y="424" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#115E59">Timeout cliente: 10.0 s</text>
+  <text x="180" y="441" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#0F766E">(Permite observar 504 del gateway)</text>
+
+  <!-- CARD 2: VENTAS API -->
+  <g filter="url(#shadow)">
+    <rect x="395" y="120" width="260" height="350" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <path d="M 395 132 Q 395 120 407 120 L 643 120 Q 655 120 655 132 L 655 190 L 395 190 Z" fill="#1D4ED8"/>
+  </g>
+  <text x="525" y="150" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">2. Ventas API (Gateway)</text>
+  <text x="525" y="174" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#DBEAFE">ventas_api/ &#183; http://127.0.0.1:8000</text>
+  <text x="413" y="218" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1D4ED8">Integrante 1 &#183; FastAPI + gRPC Client</text>
+  <text x="413" y="248" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">&#8226; POST /api/v1/boletas (201 / 200)</text>
+  <text x="413" y="274" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">&#8226; GET /api/v1/boletas y /{numero}</text>
+  <text x="413" y="300" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">&#8226; POST /boletas/{num}/reintentar</text>
+  <text x="413" y="326" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">&#8226; Validaci&#243;n Pydantic + CORS</text>
+  <text x="413" y="352" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">&#8226; Middleware X-Correlation-ID</text>
+  <text x="413" y="378" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">&#8226; Traducci&#243;n gRPC &#8594; HTTP Error</text>
+  <rect x="413" y="405" width="224" height="44" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="525" y="424" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E40AF">Deadline gRPC estricto: 3.5 s</text>
+  <text x="525" y="441" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1D4ED8">DEADLINE &#8594; 504 &#183; UNAVAIL &#8594; 503</text>
+
+  <!-- CARD 3: FACTURACION GRPC -->
+  <g filter="url(#shadow)">
+    <rect x="740" y="120" width="260" height="350" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/>
+    <path d="M 740 132 Q 740 120 752 120 L 988 120 Q 1000 120 1000 132 L 1000 190 L 740 190 Z" fill="#6D28D9"/>
+  </g>
+  <text x="870" y="150" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">3. Core Facturaci&#243;n gRPC</text>
+  <text x="870" y="174" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#EDE9FE">facturacion_grpc/ &#183; localhost:50051</text>
+  <text x="758" y="218" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#6D28D9">Integrante 2 + 3 &#183; gRPC + Adaptador</text>
+  <text x="758" y="248" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">&#8226; Contrato contratos/facturacion.proto</text>
+  <text x="758" y="274" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">&#8226; C&#225;lculo tributario IGV (18%)</text>
+  <text x="758" y="300" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">&#8226; Correlativo &#250;nico B001-XXXXXX</text>
+  <text x="758" y="326" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">&#8226; Hash SHA-256 + Lock idempotente</text>
+  <text x="758" y="352" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">&#8226; Genera XML UBL 2.1 (adaptador)</text>
+  <text x="758" y="378" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">&#8226; Retry + Backoff (0.5s / 1.0s / 2.0s)</text>
+  <rect x="758" y="405" width="224" height="44" rx="8" fill="#F5F3FF" stroke="#DDD6FE"/>
+  <text x="870" y="424" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#5B21B6">Estados: PENDIENTE &#8594; ENVIANDO</text>
+  <text x="870" y="441" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#6D28D9">ACEPTADA &#183; REOBSERVADA &#183; ERR_TEMP</text>
+
+  <!-- CARD 4: SUNAT MOCK -->
+  <g filter="url(#shadow)">
+    <rect x="1085" y="120" width="265" height="350" rx="12" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+    <path d="M 1085 132 Q 1085 120 1097 120 L 1338 120 Q 1350 120 1350 132 L 1350 190 L 1085 190 Z" fill="#C2410C"/>
+  </g>
+  <text x="1217" y="150" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">4. Mock SUNAT / OSE</text>
+  <text x="1217" y="174" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#FFEDD5">sunat_mock/ &#183; http://127.0.0.1:8001</text>
+  <text x="1103" y="218" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#C2410C">Integrante 3 &#183; FastAPI + ChaosState</text>
+  <text x="1103" y="248" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">&#8226; POST /sunat/v1/recepcion-boleta</text>
+  <text x="1103" y="274" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">&#8226; Emite CDR firmado + Hash SHA-256</text>
+  <text x="1103" y="300" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">&#8226; Idempotencia por N&#176; comprobante</text>
+  <text x="1103" y="326" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">&#8226; POST /chaos/configurar (CORS)</text>
+  <text x="1103" y="352" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">&#8226; GET /chaos/estado y /health</text>
+  <rect x="1103" y="382" width="229" height="68" rx="8" fill="#FFF7ED" stroke="#FED7AA"/>
+  <text x="1217" y="401" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#9A3412">Modos de Caos soportados:</text>
+  <text x="1217" y="420" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#C2410C">normal &#183; slow (5s) &#183; error_503 (2x)</text>
+  <text x="1217" y="438" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#C2410C">always_503 &#183; reject_422</text>
+
+  <!-- FLECHAS HORIZONTALES -->
+  <line x1="312" y1="265" x2="391" y2="265" stroke="#1E293B" stroke-width="2.2" marker-end="url(#arrow-dark)"/>
+  <text x="352" y="244" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">REST / JSON</text>
+  <text x="352" y="258" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">UUID + CorrID</text>
+
+  <line x1="393" y1="345" x2="314" y2="345" stroke="#2563EB" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-blue)"/>
+  <text x="352" y="335" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1D4ED8">201 / 200 / 409</text>
+  <text x="352" y="362" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#DC2626">503 / 504</text>
+
+  <line x1="657" y1="265" x2="736" y2="265" stroke="#7C3AED" stroke-width="2.4" marker-end="url(#arrow-purple)"/>
+  <text x="697" y="244" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#5B21B6">gRPC HTTP/2</text>
+  <text x="697" y="258" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#6D28D9">Protobuf 3.5s</text>
+
+  <line x1="738" y1="345" x2="659" y2="345" stroke="#7C3AED" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-purple)"/>
+  <text x="697" y="335" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#5B21B6">Response</text>
+  <text x="697" y="362" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#6D28D9">StatusCode</text>
+
+  <line x1="1002" y1="265" x2="1081" y2="265" stroke="#EA580C" stroke-width="2.2" marker-end="url(#arrow-orange)"/>
+  <text x="1042" y="244" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#9A3412">HTTP + UBL</text>
+  <text x="1042" y="258" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#C2410C">Retry 1.5s/int</text>
+
+  <line x1="1083" y1="345" x2="1004" y2="345" stroke="#EA580C" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-orange)"/>
+  <text x="1042" y="335" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#15803D">200 + CDR</text>
+  <text x="1042" y="362" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#DC2626">422 / 503 / Slow</text>
+
+  <!-- SQLITE -->
+  <line x1="870" y1="472" x2="870" y2="538" stroke="#6D28D9" stroke-width="2.2" marker-start="url(#arrow-purple)" marker-end="url(#arrow-purple)"/>
+  <rect x="740" y="542" width="260" height="106" rx="12" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="870" y="568" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#4C1D95">Persistencia SQLite Local</text>
+  <text x="870" y="590" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Tablas: boletas &#183; boleta_items &#183; auditoria</text>
+  <text x="870" y="611" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#5B21B6">UNIQUE(idempotency_key) + threading.Lock</text>
+  <text x="870" y="632" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748B">Propiedad exclusiva del servicio :50051</text>
+
+  <!-- QA / DEVOPS -->
+  <line x1="525" y1="540" x2="525" y2="474" stroke="#334155" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-dark)"/>
+  <rect x="360" y="542" width="330" height="106" rx="12" fill="#FFFFFF" stroke="#334155" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="525" y="568" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Integrante 5 &#183; QA &amp; DevOps Local</text>
+  <text x="525" y="590" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">&#8226; Suite Pytest (9/9 pruebas automatizadas)</text>
+  <text x="525" y="611" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">&#8226; Colecci&#243;n Postman (docs/coleccion_postman.json)</text>
+  <text x="525" y="632" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">&#8226; scripts/compilar_proto.ps1 e iniciar_todo.ps1</text>
+
+  <!-- CONTROL MODO CAOS -->
+  <path d="M 180 472 L 180 695 L 1217 695 L 1217 474" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-dasharray="8,5" marker-end="url(#arrow-orange)"/>
+  <rect x="465" y="680" width="470" height="28" rx="14" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="700" y="699" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#9A3412">
+    Control Modo Caos (CORS): POST :8001/chaos/configurar &#183; GET /chaos/estado
+  </text>
+
+  <!-- BARRA INFERIOR -->
+  <rect x="50" y="742" width="1300" height="54" rx="10" fill="#0F172A"/>
+  <text x="212" y="774" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#5EEAD4">1. Sin memoria compartida (4 procesos)</text>
+  <text x="537" y="774" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#93C5FD">2. Contrato tipado REST + gRPC/Protobuf</text>
+  <text x="862" y="774" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#C4B5FD">3. Idempotencia + SHA-256 (0 duplicados)</text>
+  <text x="1187" y="774" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#FDBA74">4. Timeouts + Backoff + Trazabilidad</text>
+</svg>
